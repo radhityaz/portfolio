@@ -58,7 +58,7 @@ if(!pelan){let lalu=0,tampak=true;const io=new IntersectionObserver(e=>{tampak=e
   const jalan=t=>{const dt=Math.min(.05,(t-lalu)/1000);lalu=t;if(tampak){maju(dt*3);lukis(cv,dt)}requestAnimationFrame(jalan)};requestAnimationFrame(jalan)}
 
 // nama bagian yang sedang dibaca
-const bagian=$$('article,#proyek,#lain,#riwayat,#kontak');
+const bagian=$$('article.p,#proyek,#lapangan,#lain,#riwayat,#kontak');
 const nama=()=>{let n='';for(const b of bagian)if(b.getBoundingClientRect().top<120)n=[...b.querySelector('h2,h3').childNodes].filter(e=>e.nodeType===3||e.className===bahasa()).map(e=>e.textContent).join('');$('kini').textContent=n};
 addEventListener('scroll',nama,{passive:true});saatBahasa.push(nama);
 
