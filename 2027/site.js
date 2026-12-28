@@ -82,7 +82,7 @@ addEventListener('scroll',nama,{passive:true});saatBahasa.push(nama);
   const awal=['Sel ini cacat atau baik?','Is this cell defective or good?'],ket=['Program kami salah menebak delapan foto ini. Coba tebak sendiri.','Our program guessed all eight of these photos wrong. Try it yourself.'];
   const tulisSel=()=>{const c=$('selc'),b=$('selb'),t=(e,a)=>e.textContent=pilih(...a);b.hidden=jawab!==null||n>7;
     if(n>7){t($('selt'),[`Tebakan Anda benar ${benar} dari 8`,`You got ${benar} of 8 right`]);t($('selk'),['Program kami salah di delapan foto ini. Dari seluruh 394 foto uji, salahnya 32.','Our program got these eight wrong. Across all 394 test photos it got 32 wrong.']);t(c,['Ulangi','Start over']);return}
-    $('selg').src=`img/sel${U[n]}.jpg`;const cacat=U[n]<4;
+    $('selg').src=$('selg').src.replace(/sel\d(?=\.jpg)/,'sel'+U[n]);const cacat=U[n]<4;
     if(jawab===null){t($('selt'),awal);t($('selk'),ket);t(c,['Cacat','Defective']);t(b,['Baik','Good'])}
     else{t($('selt'),jawab===cacat?['Benar','Correct']:['Belum tepat','Not quite']);t($('selk'),cacat?['Sel ini cacat. Program kami mengira baik, jadi sel ini lolos.','This cell is defective. Our program thought it was good and let it pass.']:['Sel ini baik. Program kami mengira cacat, jadi sel ini ditolak.','This cell is good. Our program thought it was defective and rejected it.']);t(c,n<7?['Foto berikutnya','Next photo']:['Lihat hasil','See the result'])}};
   const tebak=v=>{if(n>7){n=benar=0;d.forEach(e=>e.className='')}else if(jawab===null){jawab=v;const ok=v===(U[n]<4);benar+=ok;d[n].className=ok?'ya':'tidak';tulisSel();return}else{n++;jawab=null}
