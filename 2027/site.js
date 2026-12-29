@@ -39,11 +39,12 @@ S.datang=eksp(6);maju(400);while(S.antre.length<9||S.antre.length>16)maju(3);
 const cv=kanvas($('antre'),s=>lukis(s));
 
 // ---- grafis abstrak: dua lingkaran yang saling menyilang di balik bilah (hiasan)
-const bilah=(s,t,k)=>{const{x,w,h}=s;if(!w)return;x.clearRect(0,0,w,h);const n=k.n,g=k.g,j=[];let a=0;for(let i=0;i<n;i++)j.push(g**i);const m=w/j.reduce((p,q)=>p+q,0);
+const bilah=(s,t,k)=>{const{x,w,h}=s;if(!w)return;x.clearRect(0,0,w,h);const n=k.n,g=k.g,j=[];let a=0;for(let i=0;i<n;i++)j.push(g**i);const m=(k.l?k.l(w,h):w)/j.reduce((p,q)=>p+q,0);
   const A=k.a(w,h,t),B=k.b(w,h,t),C=k.c(w,h,t);
   j.forEach((v,i)=>{const b=v*m;x.save();x.beginPath();x.rect(a,0,b*.5+.4,h);x.clip();x.fillStyle='#fff';x.beginPath();x.arc(A[0],A[1],A[2],0,7);x.fill();x.fillStyle='#e1001a';x.beginPath();x.arc(C[0],C[1],C[2],0,7);x.fill();x.restore();
     x.save();x.beginPath();x.rect(a+b*.5,0,b*.5+.4,h);x.clip();x.fillStyle='#111';x.beginPath();x.arc(B[0],B[1],B[2],0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(C[0],C[1],C[2],0,7);x.fill();x.restore();a+=b})};
-const H1={n:18,g:1.1,a:(w,h,t)=>[w*(.42+.14*Math.sin(t*.35)),h*.44,h*.53],b:(w,h,t)=>[w*(.76-.14*Math.sin(t*.35)),h*.4,h*.58],c:(w,h,t)=>[w*(.6+.06*Math.cos(t*.5)),h*(.46+.12*Math.sin(t*.5)),h*.17]};
+// r = jari-jari lingkaran putih di belakang foto diri; lingkaran hitam bergerak di sampingnya
+const H1={n:18,g:1.1,l:(w,h)=>3.06*h/2.33,a:(w,h,t)=>{const r=h/2.33;return[1.9*r,1.264*r,r]},b:(w,h,t)=>{const r=h/2.33;return[(1.15-.08*Math.sin(t*.35))*r,(1.12+.05*Math.cos(t*.5))*r,.85*r]},c:()=>[-9,-9,0]};
 const H2={n:34,g:1.045,a:(w,h,t)=>[w*(.3+.12*Math.sin(t*.25)),h*.62,h*.95],b:(w,h,t)=>[w*(.62-.12*Math.sin(t*.25)),h*.5,h*1.05],c:(w,h,t)=>[w*(.47+.1*Math.cos(t*.3)),h*.55,h*.3]};
 const raster=(s,t)=>{const{x,w,h}=s;if(!w)return;x.fillStyle='#e1001a';x.fillRect(0,0,w,h);const d=h/14;
   for(let r=0;r<14;r++)for(let c=0;c*d<w+d;c++){const a=c*d+(r%2)*d/2,b=(r+.5)*d,u=a/h,v=b/h,z=Math.sin(u*2.1+t*.4+Math.sin(v*3+t*.3)*1.1)*Math.cos(v*2.6-u*.9+t*.2);x.fillStyle=z>0?'#fff':'#111';x.beginPath();x.arc(a,b,Math.max(.6,Math.abs(z)*d*.56),0,7);x.fill()}};

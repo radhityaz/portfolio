@@ -278,3 +278,9 @@ body{font-size:16px}
 .jepret img[src*=lapor]{border:1px solid var(--garis)}
 @media(max-width:900px){.lap{display:block}.lap>div:first-child{position:static}.jepret{margin-top:32px}#lapangan h2{margin-bottom:40px}}
 @media(max-width:600px){.panggung3 img,.panggung3 figcaption{grid-column:1/9}.panggung3 figcaption{margin-top:12px}.jepret figure{width:100%}}
+
+/* foto diri menyatu dengan lingkaran bilah; semua ukuran dihitung dari jari-jari --r */
+#atas{--r:min(14.7vw,225px)}
+#hias{width:calc(2.9*var(--r) + var(--tepi));height:calc(2.33*var(--r))}
+#diri{position:absolute!important;top:calc(.0765*var(--r));right:calc(var(--tepi) + .0625*var(--r));width:calc(1.875*var(--r));height:auto;pointer-events:none}
+@media(max-width:900px){#atas{--r:min(28.5vw,190px);padding-top:calc(2.33*var(--r) + 16px)}#hias{width:calc(2.9*var(--r) + var(--tepi));height:calc(2.33*var(--r))}}
